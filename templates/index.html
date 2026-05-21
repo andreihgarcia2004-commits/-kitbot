@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Editor A</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<div class="app-shell">
+
+    <header class="topbar">
+        <div class="brand">
+            <h1>Editor A</h1>
+        </div>
+
+        <div class="topbar-right">
+            <div class="theme-switcher">
+                <button class="theme-icon active" data-theme="light">L</button>
+                <button class="theme-icon" data-theme="warm">W</button>
+                <button class="theme-icon" data-theme="dark">D</button>
+            </div>
+
+            <div class="topbar-actions">
+                <button id="refreshHistory" class="ghost-btn">
+                    Atualizar histórico
+                </button>
+
+                <button id="clearHistory" class="danger-btn">
+                    Limpar histórico
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main class="workspace">
+
+        <section class="panel controls-panel">
+            <h2>Configuração</h2>
+
+            <label class="upload-box" for="imagem">
+                <input type="file" id="imagem" accept="image/*">
+                <span id="uploadText">Selecionar imagem</span>
+            </label>
+
+            <input
+                type="text"
+                id="nome"
+                placeholder="Nome do kit"
+            >
+
+            <div class="grid-controls">
+                <div class="field">
+                    <label for="largura">Largura</label>
+                    <input type="number" id="largura" value="250">
+                </div>
+
+                <div class="field">
+                    <label for="altura">Altura</label>
+                    <input type="number" id="altura" value="250">
+                </div>
+
+                <div class="field">
+                    <label for="quantidade">Quantidade</label>
+                    <input type="number" id="quantidade" value="3">
+                </div>
+
+                <div class="field">
+                    <label for="espacamento">Espaçamento</label>
+                    <input type="number" id="espacamento" value="275">
+                </div>
+            </div>
+
+            <div class="toggles">
+                <label class="toggle-row">
+                    <input type="checkbox" id="removerFundo" checked>
+                    <span>Remover fundo</span>
+                </label>
+
+                <label class="toggle-row">
+                    <input type="checkbox" id="usarSombra" checked>
+                    <span>Usar sombra</span>
+                </label>
+            </div>
+
+            <button id="gerarBtn" class="primary-btn">
+                GERAR KIT
+            </button>
+        </section>
+
+        <section class="panel preview-panel">
+
+            <div class="preview-header">
+                <h2>Preview</h2>
+
+                <div class="download-actions">
+                    <a
+                        id="downloadZipBtn"
+                        class="download-btn"
+                        href="#"
+                        style="display:none;"
+                    >
+                        Baixar ZIP
+                    </a>
+
+                    <a
+                        id="downloadPngBtn"
+                        class="ghost-btn"
+                        href="#"
+                        download
+                        style="display:none;"
+                    >
+                        Baixar PNG
+                    </a>
+                </div>
+            </div>
+
+            <div class="preview-box">
+                <img
+                    id="previewImg"
+                    src=""
+                    alt=""
+                    style="display:none;"
+                >
+
+                <div id="emptyPreview">
+                    Nenhum kit gerado
+                </div>
+            </div>
+
+        </section>
+
+    </main>
+
+    <section class="panel history-panel">
+        <div class="history-header">
+            <h2>Histórico</h2>
+        </div>
+
+        <div id="historyList"></div>
+    </section>
+
+</div>
+
+<script src="/static/app.js"></script>
+
+</body>
+</html>
