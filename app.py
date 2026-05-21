@@ -117,11 +117,8 @@ def gerar():
     with open(caminho_upload, "rb") as f:
         conteudo = f.read()
 
-if remover_fundo:
-    try:
-        conteudo = remove(conteudo, session=new_session("u2netp"))
-    except Exception as e:
-        print("erro rembg:", e)
+    if remover_fundo:
+        conteudo = remove(conteudo)
 
     produto = Image.open(io.BytesIO(conteudo)).convert("RGBA")
 
