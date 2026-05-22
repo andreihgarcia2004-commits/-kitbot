@@ -1,6 +1,5 @@
 from flask import Flask, render_template, request, send_file, jsonify
 from PIL import Image, ImageFilter
-from rembg import remove
 from datetime import datetime
 import os
 import io
@@ -108,19 +107,12 @@ def gerar():
     quantidade = int(request.form.get("quantidade", 3))
     espacamento = int(request.form.get("espacamento", 275))
 
-    remover_fundo = request.form.get("remover_fundo") == "true"
     usar_sombra = request.form.get("usar_sombra") == "true"
 
     caminho_upload = os.path.join(UPLOAD_DIR, imagem.filename)
     imagem.save(caminho_upload)
 
-    with open(caminho_upload, "rb") as f:
-        conteudo = f.read()
-
-    if remover_fundo:
-        conteudo = remove(conteudo)
-
-    produto = Image.open(io.BytesIO(conteudo)).convert("RGBA")
+    produto = Image.open(caminho_upload).convert("RGBA")
 
     bbox = produto.getbbox()
     if bbox:
